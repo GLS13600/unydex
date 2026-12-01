@@ -71,7 +71,7 @@
 <body>
 <main>
 <h1>Privacy Policy</h1>
-<p><strong>Version 2.5 — Effective 21 November 2026</strong> (added: section 2.3, anonymous error reports and usage statistics; Android version; section 12, rate limiting and anti-bot check)</p>
+<p><strong>Version 2.6 — Effective 30 November 2026</strong> (added: section 2.3, number of taps per screen element; in 2.5: section 2.3, anonymous error reports and usage statistics; Android version; section 12, rate limiting and anti-bot check)</p>
 <h2>Preamble</h2>
 <p>This policy informs users of the Unydex application and its associated website (together, "the App") about the processing of personal data carried out when they use them, in accordance with Articles 12 to 14 of Regulation (EU) 2016/679 of 27 April 2016 (the "GDPR"), the French Data Protection Act No. 78-17 of 6 January 1978 as amended, and its Article 82 on trackers.</p>
 <p>It forms an integral part of the <a href="conditions.html">Terms of Use</a>. The French version prevails in case of discrepancy.</p>
@@ -119,10 +119,14 @@
 <p>To fix errors and improve the App, it sends to the controller (database hosted by Supabase, section 9):</p>
 <ul>
 <li><strong>technical errors</strong> encountered: error message, location in the code, page shown, version, platform (web, iOS, Android) and system in two words ("iOS 18.2");</li>
-<li><strong>usage events</strong>: opening the App, pages viewed and time spent on each, the page shown when leaving the App, repeated taps on the same spot, slow operations, abandoned loads.</li>
+<li><strong>usage events</strong>: opening the App, pages viewed and time spent on each, the page shown when leaving the App, repeated taps on the same spot, slow operations, abandoned loads, and the <strong>number of taps</strong> on each screen element (button, tab, area), counted per page — the element is identified by its technical name, never by its content or any typed text.</li>
 </ul>
 <p>They are linked to a <strong>random identifier</strong> generated on the device, renewed every thirteen months, and to a session identifier. They contain <strong>no email address, account identifier, username, collection content or typed text</strong>, and are never combined with other data. They are used only for statistics and fixing the App, kept for <strong>90 days</strong>, and shared with no one.</p>
 <p><strong>Legal basis</strong>: the controller's legitimate interest in keeping the App working and improving it (Article 6(1)(f) GDPR); the identifier falls under the consent exemption for strictly necessary audience measurement. You can <strong>object</strong> at any time: Profile → Privacy → "Error reports and statistics" → "Off".</p>
+<h3>2.4. Reporting a problem</h3>
+<p>You may, <strong>if you choose to</strong>, report a problem (Profile → Help → "Report a problem", or from a card's page). The report sends to the controller: the type of problem, the <strong>text you write</strong>, your <strong>email address if you give it</strong> (optional, so we can reply), the card concerned if any, your account identifier if you are signed in, and technical context <strong>shown before sending</strong> (version, platform, device, screen size, page, language, latest errors and slowdowns of the session). It never contains your collection.</p>
+<p>The report is stored in the database hosted by Supabase and notified to the controller by email (Brevo, section 9). Your IP address is never stored: only a fingerprint, unreadable the next day, is used to limit abuse. Reports are kept for <strong>12 months</strong>, then deleted.</p>
+<p><strong>Legal basis</strong>: the controller's legitimate interest in fixing the App and answering its users (Article 6(1)(f) GDPR). You can ask for your report to be deleted at the address in section 1.</p>
 <h2>3 — Third-party services queried by the App</h2>
 <p>Some features require querying a third-party service, <strong>including without an account</strong>. Each request necessarily discloses the device's <strong>IP address</strong>, technical information (browser or system type) and the request itself. These services act as controllers of their own processing, under their own policies.</p>
 <div class="tableau"><table><thead><tr><th>Service</th><th>When</th><th>What it receives</th></tr></thead><tbody>
