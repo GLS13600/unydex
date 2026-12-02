@@ -1,5 +1,5 @@
 // Généré par scripts/build-sw.mjs — ne pas éditer à la main.
-const CACHE = 'unydex-20261202194218';
+const CACHE = 'unydex-20261202194524';
 const SHELL = [
   "./",
   "./index.html",
