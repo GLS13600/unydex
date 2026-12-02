@@ -201,6 +201,20 @@
 <li><strong>Legal basis</strong>: performance of the service you request (Article 6(1)(b) GDPR).</li>
 </ul>
 <hr />
+<h2>6 bis — Built-in assistant</h2>
+<p><strong>Offered only in the versions of the App where it is visible</strong> (for now, the development version); this section applies as soon as it is offered. It requires an account.</p>
+<p>The assistant answers questions about Pokémon, cards and how to use the App. It relies on an open language model (<strong>Gemma</strong>, by Google) run by <strong>Cloudflare, Inc.</strong> (its "Workers AI" service, through its "AI Gateway"), called by a function on the publisher's server, hosted at Supabase.</p>
+<ul>
+<li><strong>What is sent</strong>, with each question: the question (500 characters at most), the latest messages of the conversation (fourteen at most) and the <strong>results of the lookups the assistant asks the App to make</strong>: a Pokémon, card or move sheet, current prices and, <strong>if your question calls for it</strong>, information drawn from your collection (number and value of cards, most advanced sets, cards owned or missing in a set, binders, Living Dex progress). These lookups are made <strong>on your device</strong>.</li>
+<li><strong>What is not sent to Cloudflare</strong>: the App's name, your nickname, your email address and your account identifier. The server function checks that you are signed in but does not pass on your identity.</li>
+<li><strong>Usage counters</strong>: to prevent abuse and control costs, the server counts, per account, the day's questions (twenty at most for now), calls per minute and the day's consumption. These counters contain <strong>no text</strong>; they are erased after two days.</li>
+<li><strong>Retention</strong>: the publisher's server <strong>keeps neither questions nor answers</strong>. Request logging on the Cloudflare gateway is turned off; the gateway may keep the answer to a strictly identical request (cache) for <strong>up to twenty-four hours</strong>, unrelated to your account. The conversation shown is kept <strong>only in the device's memory</strong>: it disappears when you close the App and is neither backed up nor synced with the account.</li>
+<li><strong>Cloudflare, Inc.</strong> processes this data as a processor, on its global network (Section 10), under its service documentation and privacy policy (<a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener">cloudflare.com/privacypolicy</a>).</li>
+<li><strong>Answers are generated automatically and may be inaccurate.</strong> They are not investment, legal or medical advice; prices and figures come from the App's data. A wrong or inappropriate answer can be reported from Profile → Help → Report a problem.</li>
+<li><strong>Do not share personal information</strong> (name, address, contact details, sensitive data): it would be sent to Cloudflare with your question.</li>
+<li><strong>Legal basis</strong>: performance of the service you request (Article 6(1)(b) GDPR). No decision with legal effects is taken by automated means.</li>
+</ul>
+<hr />
 <h2>7 — Unydex+ subscription</h2>
 <p><strong>Unydex+ is not offered in the current version of the App</strong>: no purchase is possible, and all of its features are available for free. This section will only apply once the subscription is introduced.</p>
 <p>The subscription is purchased and paid <strong>through Apple</strong>, via App Store in-app purchase. The controller <strong>never has access to your payment details</strong>. It receives from Apple the subscription status (plan, start and renewal dates, status), linked to an anonymous purchase identifier and, where applicable, to your account, so that you can access the benefits on your devices. <strong>Legal basis</strong>: performance of the contract (Article 6(1)(b) GDPR); accounting obligations (Article 6(1)(c)).</p>
@@ -228,13 +242,14 @@
 <li><strong>GitHub, Inc.</strong> — hosting of the website and its files.</li>
 <li><strong>Sendinblue SAS (Brevo)</strong>, Paris, France — sending account emails (sign-up confirmation, password reset). It receives the email address and the message content. No marketing email is ever sent; every email contains an unsubscribe link, and deleting the account ends all emails.</li>
 <li><strong>Cloudflare, Inc.</strong> — anti-bot check ("Turnstile") at sign-up, email sign-in and password reset, when enabled. It receives technical browser signals, without advertising cookies.</li>
+<li><strong>Cloudflare, Inc.</strong> — built-in assistant ("Workers AI" service), in the versions where it is offered: it receives the question, the latest messages and the results of the lookups made by the App, without your identity (Section 6 bis).</li>
 <li><strong>Apple Inc. / Apple Distribution International Ltd.</strong> — App distribution, sign-in service and, where applicable, subscription payment.</li>
 </ul>
 <p>Also recipients, as controllers of their own processing: Google (sign-in, if chosen; advertising), Mistral AI (PokéAdvisor, at your initiative) and the third-party services listed in Section 3.</p>
 <p>Data may be disclosed to any competent authority as provided by law. <strong>No data is sold, rented or exchanged for commercial purposes.</strong></p>
 <hr />
 <h2>10 — Transfers outside the European Union</h2>
-<p>Account data is hosted in the European Union. Some providers are established in the United States (Supabase, GitHub, Google, Apple) and may access or process data there. These transfers are covered, depending on the provider, by the European Commission's adequacy decision of 10 July 2023 on the EU–US Data Privacy Framework, for certified companies, or by the Commission's <strong>standard contractual clauses</strong> (Article 46(2)(c) GDPR) included in their data processing terms. A copy of the applicable safeguards is available on request.</p>
+<p>Account data is hosted in the European Union. Some providers are established in the United States (Supabase, GitHub, Cloudflare, Google, Apple) and may access or process data there. These transfers are covered, depending on the provider, by the European Commission's adequacy decision of 10 July 2023 on the EU–US Data Privacy Framework, for certified companies, or by the Commission's <strong>standard contractual clauses</strong> (Article 46(2)(c) GDPR) included in their data processing terms. A copy of the applicable safeguards is available on request.</p>
 <hr />
 <h2>11 — Retention</h2>
 <div class="tableau"><table><thead><tr><th>Data</th><th>Period</th></tr></thead><tbody>
