@@ -15,29 +15,18 @@
   h1 { margin: 0 0 12px; font-size: 22px; }
   a { display: block; margin-top: 12px; padding: 14px 18px; border-radius: 16px; font-weight: 700; text-decoration: none; }
   .principal { background: #d03f36; color: #fff; }
-  .second { color: inherit; border: 1px solid #8886; }
 </style>
 </head>
 <body>
 <main>
   <h1>Unydex a déménagé</h1>
-  <p id="texte">L'appli est maintenant sur unydex.app.</p>
+  <p>L'appli est maintenant sur unydex.app.</p>
   <a class="principal" id="aller" href="https://unydex.app/">Aller sur unydex.app</a>
 </main>
 <script>
 // L'ancienne adresse renvoie vers unydex.app (07/12/2026), paramètres compris (liens de suppression de compte).
-// Une exception : une collection gardée ICI SANS compte ne suivrait pas — on le dit, et on laisse la récupérer.
 (function () {
   var cible = 'https://unydex.app/' + location.search + location.hash;
-  var cles = ['pcbox.caught', 'pcbox.caught.shiny', 'pcbox.equipes', 'pcbox.cartes', 'pcbox.cartes.en',
-    'pcbox.classeurs', 'pcbox.classeurs.en', 'pcbox.scelles'];
-  // Une structure sans rien dedans (équipes vides) ne retient personne.
-  var plein = function (v) { return v && typeof v === 'object' ? Object.keys(v).some(function (k) { return plein(v[k]); }) : !!v; };
-  var garde = false;
-  try {
-    garde = !localStorage.getItem('pcbox.session') && !location.search && !location.hash
-      && cles.some(function (k) { try { return plein(JSON.parse(localStorage.getItem(k))); } catch (e) { return false; } });
-  } catch (e) { /* stockage illisible : on renvoie */ }
   document.getElementById('aller').href = cible;
   // Ajoutée à l'écran d'accueil, l'ancienne icône rouvrirait Safari à chaque fois.
   var installee = navigator.standalone || matchMedia('(display-mode: standalone)').matches;
@@ -47,15 +36,7 @@
     document.querySelector('main').appendChild(p);
   }
   // Depuis l'icône, on reste sur le message ; sinon on renvoie aussitôt.
-  if (!garde) { if (!installee || location.search || location.hash) location.replace(cible); return; }
-  document.getElementById('texte').textContent = 'Ta collection est enregistrée sur cette ancienne adresse, sans compte : '
-    + 'elle ne te suivra pas toute seule. Ouvre l’ancienne appli, puis crée un compte (ou exporte une sauvegarde '
-    + 'depuis le Profil) avant de passer sur unydex.app.';
-  var a = document.createElement('a');
-  a.className = 'second';
-  a.href = 'ancienne.html';
-  a.textContent = 'Récupérer ma collection';
-  document.querySelector('main').appendChild(a);
+  if (!installee || location.search || location.hash) location.replace(cible);
 })();
 </script>
 </body>
