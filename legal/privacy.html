@@ -71,7 +71,7 @@
 <body>
 <main>
 <h1>Privacy Policy</h1>
-<p><strong>Version 2.6 — Effective 30 November 2026</strong> (added: section 2.3, number of taps per screen element; in 2.5: section 2.3, anonymous error reports and usage statistics; Android version; section 12, rate limiting and anti-bot check)</p>
+<p><strong>Version 2.7 — Effective 4 December 2026</strong> (added: section 4.10, safety history of collections; section 4.11, account emails and known devices; section 4.12, administration; providers Resend (replacing Brevo) and Cloudflare; unydex.app website; in 2.6: section 2.3, number of taps per screen element)</p>
 <h2>Preamble</h2>
 <p>This policy informs users of the Unydex application and its associated website (together, "the App") about the processing of personal data carried out when they use them, in accordance with Articles 12 to 14 of Regulation (EU) 2016/679 of 27 April 2016 (the "GDPR"), the French Data Protection Act No. 78-17 of 6 January 1978 as amended, and its Article 82 on trackers.</p>
 <p>It forms an integral part of the <a href="conditions.html">Terms of Use</a>. The French version prevails in case of discrepancy.</p>
@@ -125,7 +125,7 @@
 <p><strong>Legal basis</strong>: the controller's legitimate interest in keeping the App working and improving it (Article 6(1)(f) GDPR); the identifier falls under the consent exemption for strictly necessary audience measurement. You can <strong>object</strong> at any time: Profile → Privacy → "Error reports and statistics" → "Off".</p>
 <h3>2.4. Reporting a problem</h3>
 <p>You may, <strong>if you choose to</strong>, report a problem (Profile → Help → "Report a problem", or from a card's page). The report sends to the controller: the type of problem, the <strong>text you write</strong>, your <strong>email address if you give it</strong> (optional, so we can reply), the card concerned if any, your account identifier if you are signed in, and technical context <strong>shown before sending</strong> (version, platform, device, screen size, page, language, latest errors and slowdowns of the session). It never contains your collection.</p>
-<p>The report is stored in the database hosted by Supabase and notified to the controller by email (Brevo, section 9). Your IP address is never stored: only a fingerprint, unreadable the next day, is used to limit abuse. Reports are kept for <strong>12 months</strong>, then deleted.</p>
+<p>The report is stored in the database hosted by Supabase and notified to the controller by email (Resend, section 9). Your IP address is never stored: only a fingerprint, unreadable the next day, is used to limit abuse. Reports are kept for <strong>12 months</strong>, then deleted.</p>
 <p><strong>Legal basis</strong>: the controller's legitimate interest in fixing the App and answering its users (Article 6(1)(f) GDPR). You can ask for your report to be deleted at the address in section 1.</p>
 <h2>3 — Third-party services queried by the App</h2>
 <p>Some features require querying a third-party service, <strong>including without an account</strong>. Each request necessarily discloses the device's <strong>IP address</strong>, technical information (browser or system type) and the request itself. These services act as controllers of their own processing, under their own policies.</p>
@@ -146,8 +146,9 @@
 <li><strong>Identification</strong> — email address; password, stored as a hash and never readable; internal identifier; where applicable, the name provided by your identity provider.</li>
 <li><strong>Profile</strong> — username; profile picture, which is a <strong>number</strong> pointing to an illustration within the App, not a file; creation and update dates.</li>
 <li><strong>Collection</strong> — all data described in Section 2, <strong>except the Mistral AI key</strong> and device-specific display preferences. It therefore includes PokéAdvisor's memory and <strong>conversation</strong>, and the game version chosen for the free team.</li>
-<li><strong>Technical data</strong> — date of last update; <strong>type</strong> of originating device ("iPhone" or "Browser"), with no device identifier or name.</li>
+<li><strong>Technical data</strong> — date of last update; <strong>type</strong> of originating device ("iPhone", "Android" or "Browser"), with no device name; for known devices, a random identifier (section 4.11).</li>
 </ul>
+<p><strong>Emails.</strong> Your email address is only used for messages related to your account and the service you ask for, listed in section 4.11. No marketing email is sent.</p>
 <h3>4.2. Sign-in with an identity provider</h3>
 <p>When you sign in with Google or Apple, the provider shares <strong>your email address and, where applicable, your name</strong>, and nothing else. Sign in with Apple lets you <strong>hide your email address</strong>. The provider's processing is governed by its own privacy policy. When an account created with Apple is deleted, the App asks Apple for a fresh confirmation and sends the resulting code to Apple, through the Service's server, to <strong>revoke the App's access</strong>; nothing is kept.</p>
 <h3>4.3. Sync</h3>
@@ -180,6 +181,31 @@
 <li><strong>Purpose and legal basis</strong>: telling you about what you chose — <strong>consent</strong> (Art. 6(1)(a)), which you can withdraw at any time by turning notifications off.</li>
 <li><strong>Retention</strong>: the identifier is deleted when you turn notifications off, when the push service reports it as expired, or when the account is deleted; at the latest after twelve months without opening the App.</li>
 </ul>
+<h3>4.10. Protection against data loss</h3>
+<p>So that a failure, a sync error or a device holding an old state cannot destroy a collection, the server:</p>
+<ul>
+<li><strong>refuses to let a filled part of the collection be emptied in a single write</strong> (above a small threshold);</li>
+<li>keeps a <strong>safety history</strong>: a copy of the previous state of the collection, made whenever something decreases and otherwise at most every fifteen minutes of activity. The <strong>30 most recent copies</strong> are kept (as long as the account exists), plus the first of each day for <strong>30 days</strong>.</li>
+</ul>
+<p>These copies hold the same data as the collection. No user can read them from the App; they are only used by the publisher to <strong>restore</strong> a lost collection, in particular at its owner's request. "Delete my data" and account deletion erase them. One-off copies of collections made on 1 and 2 December 2026 during an incident follow the same access and erasure rules and are deleted by 1 January 2027 at the latest.</p>
+<p><strong>Legal basis</strong>: performance of the contract (online backup, Article 6(1)(b) GDPR) and legitimate interest in data integrity (Article 6(1)(f)).</p>
+<h3>4.11. Account emails and known devices</h3>
+<div class="tableau"><table><thead><tr><th>Email</th><th>When</th></tr></thead><tbody>
+<tr><td>Sign-up confirmation (code) and password reset</td><td>At your request</td></tr>
+<tr><td>Welcome</td><td>When the account is created</td></tr>
+<tr><td>Sign-in from a new device</td><td>First sign-in from an unknown device, except at account creation</td></tr>
+<tr><td>Password changed</td><td>After each change</td></tr>
+<tr><td>Account deletion confirmation link</td><td>At your request</td></tr>
+<tr><td>Price alert</td><td>A wishlist card drops below the target price you set (checked daily)</td></tr>
+<tr><td>Friend request, accepted request, new message</td><td>Only if no device of the account can receive the notification; the email gives the sender's username, never the message</td></tr>
+<tr><td>Gifted subscription granted, removed or about to end</td><td>When the publisher grants a free subscription</td></tr>
+</tbody></table></div>
+<p>To recognise a new device, the App generates a <strong>random identifier</strong> for the installation, stored with your account, the device type and the date of last sign-in. To avoid repeating a price alert, the server remembers the card and target price. This data is kept until the account is deleted (the alert memory is also erased by "Delete my data").</p>
+<p>Price alerts stop when you remove the target price; friend and message emails stop when you turn on notifications on a device, or on request at the address in Section 1.</p>
+<p><strong>Legal basis</strong>: performance of the contract (Article 6(1)(b)); for security alerts, legitimate interest in protecting the account (Article 6(1)(f)).</p>
+<h3>4.12. Administration of the service</h3>
+<p>To answer requests, handle reports and prevent abuse, the publisher can view, through a restricted access protected by <strong>two-factor authentication</strong>: email address, username, creation, last sign-in and sync dates, sign-in method, number of cards and account status, as well as reports. Every access and action is <strong>recorded in a log</strong> that cannot be edited or erased from the App. An account's role and any gifted subscription (plan, status, dates) are stored with it.</p>
+<p><strong>Legal basis</strong>: legitimate interest in operating and securing the service (Article 6(1)(f)).</p>
 <hr />
 <h2>5 — Advertising</h2>
 <p>The App Store version of the App displays ads served by <strong>Google Ireland Limited</strong> and Google LLC (<strong>AdMob</strong>), except for Unydex+ subscribers: one full-screen ad when the App is opened (at launch, and when you come back to the App after a while), never during your first use. The web version shows no ads.</p>
@@ -239,8 +265,9 @@
 <p>Account data is intended for the controller only and, within the limits of their services, for the following processors acting on its instructions under Article 28 GDPR:</p>
 <ul>
 <li><strong>Supabase, Inc.</strong> — database, authentication and real-time sync. Data hosted in the European Union, <strong>Ireland region</strong> (Amazon Web Services, eu-west-1).</li>
-<li><strong>GitHub, Inc.</strong> — hosting of the website and its files.</li>
-<li><strong>Sendinblue SAS (Brevo)</strong>, Paris, France — sending account emails (sign-up confirmation, password reset). It receives the email address and the message content. No marketing email is ever sent; every email contains an unsubscribe link, and deleting the account ends all emails.</li>
+<li><strong>GitHub, Inc.</strong> — hosting of the website and its files (including the development version).</li>
+<li><strong>Cloudflare, Inc.</strong> — hosting of the <code>unydex.app</code> website (Cloudflare Pages) and delivery of App files (card images, recognition models, daily prices; Cloudflare R2). It receives the IP address and the requested files.</li>
+<li><strong>Resend</strong> (Plus Five Five, Inc.), United States — sending all emails: sign-up confirmation, password reset, welcome, security, alerts, friends, account deletion and problem reports. It receives the email address and the content.</li>
 <li><strong>Cloudflare, Inc.</strong> — anti-bot check ("Turnstile") at sign-up, email sign-in and password reset, when enabled. It receives technical browser signals, without advertising cookies.</li>
 <li><strong>Cloudflare, Inc.</strong> — built-in assistant ("Workers AI" service), in the versions where it is offered: it receives the question, the latest messages and the results of the lookups made by the App, without your identity (Section 6 bis).</li>
 <li><strong>Apple Inc. / Apple Distribution International Ltd.</strong> — App distribution, sign-in service and, where applicable, subscription payment.</li>
@@ -249,11 +276,16 @@
 <p>Data may be disclosed to any competent authority as provided by law. <strong>No data is sold, rented or exchanged for commercial purposes.</strong></p>
 <hr />
 <h2>10 — Transfers outside the European Union</h2>
-<p>Account data is hosted in the European Union. Some providers are established in the United States (Supabase, GitHub, Cloudflare, Google, Apple) and may access or process data there. These transfers are covered, depending on the provider, by the European Commission's adequacy decision of 10 July 2023 on the EU–US Data Privacy Framework, for certified companies, or by the Commission's <strong>standard contractual clauses</strong> (Article 46(2)(c) GDPR) included in their data processing terms. A copy of the applicable safeguards is available on request.</p>
+<p>Account data is hosted in the European Union. Some providers are established in the United States (Supabase, GitHub, Cloudflare, Resend, Google, Apple) and may access or process data there. These transfers are covered, depending on the provider, by the European Commission's adequacy decision of 10 July 2023 on the EU–US Data Privacy Framework, for certified companies, or by the Commission's <strong>standard contractual clauses</strong> (Article 46(2)(c) GDPR) included in their data processing terms. A copy of the applicable safeguards is available on request.</p>
 <hr />
 <h2>11 — Retention</h2>
 <div class="tableau"><table><thead><tr><th>Data</th><th>Period</th></tr></thead><tbody>
 <tr><td>Account, profile and collection stored on the servers</td><td>Until you delete your account; erasure is immediate and cascading.</td></tr>
+<tr><td>Safety history of collections</td><td>30 most recent copies while the account exists; one per day for 30 days</td></tr>
+<tr><td>Copies made during the 1–2 December 2026 incident</td><td>Until 1 January 2027 at the latest; earlier with your data or account</td></tr>
+<tr><td>Known devices, price alerts already sent, role and gifted subscription</td><td>Until the account is deleted</td></tr>
+<tr><td>Administration log</td><td>As long as the service operates, as evidence of access</td></tr>
+<tr><td>Email providers' sending logs</td><td>As set by each, around one month</td></tr>
 <tr><td>Data stored on the device</td><td>Until the App is uninstalled or its data cleared</td></tr>
 <tr><td>Messages between friends</td><td>Until either user removes or blocks the other, or until either account is deleted</td></tr>
 <tr><td>Reports</td><td>One year at most after they are handled</td></tr>
@@ -276,7 +308,7 @@
 <div class="tableau"><table><thead><tr><th>Right</th><th>How</th></tr></thead><tbody>
 <tr><td>Access and portability</td><td>Profile → Backup &amp; data → "Export": a complete, structured file, delivered immediately</td></tr>
 <tr><td>Rectification</td><td>Profile → Account: edit your username and profile picture directly</td></tr>
-<tr><td>Erasure of data</td><td>Profile → Privacy → "Delete my data": erases the collection (Pokémon, cards, sealed products, binders, teams, achievements, log) on the device and, for a signed-in account, on the servers and on all synced devices, together with the Cartodex backup and its favourites. The account, profile, friends and messages are kept</td></tr>
+<tr><td>Erasure of data</td><td>Profile → Privacy → "Delete my data": erases the collection (Pokémon, cards, sealed products, binders, teams, achievements, log) on the device and, for a signed-in account, on the servers and on all synced devices, together with the Cartodex backup, its favourites, the safety history, the incident copies and the price-alert memory. The account, profile, friends and messages are kept</td></tr>
 <tr><td>Erasure of the account</td><td>Profile → Account (or Profile → Privacy) → "Delete my account": immediate and permanent erasure of the account, profile, collection, friendships and messages stored on the servers, for Unydex and Cartodex</td></tr>
 <tr><td>Withdrawing advertising consent</td><td>Profile → Privacy → "Manage my ad choices"; iOS Settings for tracking</td></tr>
 <tr><td>Objecting to error reports and statistics</td><td>Profile → Privacy → "Error reports and statistics" → "Off"</td></tr>

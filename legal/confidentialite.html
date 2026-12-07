@@ -71,7 +71,7 @@
 <body>
 <main>
 <h1>Politique de confidentialité</h1>
-<p><strong>Version 2.6 — En vigueur au 30 novembre 2026</strong> (ajout : article 2.3, nombre de touchers par élément de l'écran ; en 2.5 : article 2.3, rapports d'erreur et statistiques d'usage anonymes ; version Android ; article 12, limitation du débit et vérification anti-robot)</p>
+<p><strong>Version 2.7 — En vigueur au 4 décembre 2026</strong> (ajout : article 4.10, historique de sécurité des collections ; article 4.11, courriels du compte et appareils connus ; article 4.12, administration ; prestataires Resend (qui remplace Brevo) et Cloudflare ; site unydex.app ; en 2.6 : article 2.3, nombre de touchers par élément de l'écran)</p>
 <h2>Préambule</h2>
 <p>La présente politique a pour objet d'informer l'utilisateur de l'application Unydex et du site qui lui est associé (ci-après ensemble « l'Application ») des traitements de données à caractère personnel mis en œuvre à l'occasion de leur utilisation, conformément aux articles 12 à 14 du règlement (UE) 2016/679 du 27 avril 2016 (ci-après « le RGPD »), à la loi n° 78-17 du 6 janvier 1978 modifiée, dite « Informatique et Libertés », et à son article 82 relatif aux traceurs.</p>
 <p>Elle fait partie intégrante des <a href="conditions.html">conditions générales d'utilisation</a>.</p>
@@ -125,7 +125,7 @@
 <p><strong>Base légale</strong> : l'intérêt légitime du responsable du traitement à assurer le bon fonctionnement de l'Application et à l'améliorer (article 6.1.f du RGPD). La lecture et l'écriture de l'identifiant sur le terminal relèvent de l'exemption de consentement prévue pour la mesure d'audience strictement nécessaire (article 82 de la loi Informatique et Libertés ; délibération CNIL n° 2020-091). L'utilisateur peut s'y <strong>opposer</strong> à tout moment : Profil → Confidentialité → « Rapports d'erreur et statistiques » → « Coupés ».</p>
 <h3>2.4. Signalement d'un problème</h3>
 <p>L'utilisateur peut, <strong>s'il le décide</strong>, signaler un problème (Profil → Assistance → « Signaler un problème », ou depuis la fiche d'une carte). Le signalement transmet au responsable du traitement : le type de problème, le <strong>texte rédigé par l'utilisateur</strong>, son <strong>adresse électronique s'il la donne</strong> (facultative, pour lui répondre), la carte concernée le cas échéant, l'identifiant du compte s'il est connecté, et un contexte technique <strong>affiché avant l'envoi</strong> (version, plateforme, appareil, taille d'écran, page, langue, dernières erreurs et lenteurs de la session). Il ne comporte jamais le contenu de la collection.</p>
-<p>Le signalement est enregistré dans la base hébergée par Supabase et notifié au responsable du traitement par courriel (Brevo, article 9). L'adresse de l'appelant n'est jamais conservée : seule une empreinte, illisible le lendemain, sert à limiter les envois abusifs. Les signalements sont conservés <strong>12 mois</strong>, puis effacés.</p>
+<p>Le signalement est enregistré dans la base hébergée par Supabase et notifié au responsable du traitement par courriel (Resend, article 9). L'adresse de l'appelant n'est jamais conservée : seule une empreinte, illisible le lendemain, sert à limiter les envois abusifs. Les signalements sont conservés <strong>12 mois</strong>, puis effacés.</p>
 <p><strong>Base légale</strong> : l'intérêt légitime du responsable du traitement à corriger l'Application et à répondre aux demandes de ses utilisateurs (article 6.1.f du RGPD). L'utilisateur peut demander l'effacement de son signalement à l'adresse figurant à l'article 1.</p>
 <h2>Article 3 — Services tiers interrogés par l'Application</h2>
 <p>Certaines fonctions nécessitent d'interroger un service tiers, <strong>y compris sans compte</strong>. À chaque requête, ce service reçoit nécessairement l'<strong>adresse IP</strong> du terminal, des informations techniques (type de navigateur ou de système) et l'objet de la demande. Ces services agissent en qualité de responsables de leurs propres traitements, selon leurs politiques respectives.</p>
@@ -146,9 +146,9 @@
 <li><strong>Identification</strong> — adresse électronique ; mot de passe, conservé sous forme de condensat et jamais accessible en clair ; identifiant interne ; le cas échéant, le nom transmis par le fournisseur d'identité. <em>Origine : l'utilisateur ou son fournisseur d'identité.</em></li>
 <li><strong>Profil</strong> — pseudonyme ; image de profil, constituée d'un <strong>numéro</strong> désignant une illustration de l'Application et non d'un fichier ; dates de création et de modification. <em>Origine : l'utilisateur, ou déduites à l'inscription.</em></li>
 <li><strong>Collection</strong> — l'ensemble des données décrites à l'article 2, <strong>à l'exception de la clé Mistral AI</strong> et des seules préférences d'affichage propres au terminal. Elle comprend donc la mémoire et la <strong>conversation de PokéAdvisor</strong>, et la version de jeu retenue pour l'équipe gratuite. <em>Origine : l'usage de l'Application.</em></li>
-<li><strong>Données techniques</strong> — date de la dernière modification ; <strong>type</strong> de terminal d'origine (« iPhone » ou « Navigateur »), sans identifiant ni nom de terminal. <em>Origine : automatique.</em></li>
+<li><strong>Données techniques</strong> — date de la dernière modification ; <strong>type</strong> de terminal d'origine (« iPhone », « Android » ou « Navigateur »), sans nom de terminal ; pour les appareils connus, un identifiant aléatoire (article 4.11). <em>Origine : automatique.</em></li>
 </ul>
-<p><strong>Courriels.</strong> L'adresse électronique ne sert qu'aux messages nécessaires au compte : confirmation de l'inscription (avec un code) et réinitialisation du mot de passe. Aucun courriel commercial ou d'information n'est envoyé. Ces messages sont expédiés par le prestataire <strong>Brevo</strong> (article 9). Chacun comporte un lien de désinscription, qui adresse une demande au responsable du traitement ; la suppression du compte met fin à tout envoi.</p>
+<p><strong>Courriels.</strong> L'adresse électronique ne sert qu'aux messages liés au compte et au service demandé, décrits à l'article 4.11. Aucun courriel commercial n'est envoyé.</p>
 <h3>4.2. Connexion par un fournisseur d'identité</h3>
 <p>Lorsque l'utilisateur se connecte au moyen d'un compte Google ou Apple, le fournisseur communique <strong>l'adresse électronique et, le cas échéant, le nom</strong> associés à ce compte, à l'exclusion de toute autre donnée. Le service d'Apple permet de <strong>masquer son adresse électronique</strong>. Les traitements réalisés par le fournisseur relèvent de sa propre politique de confidentialité. À la suppression d'un compte connecté par Apple, l'Application demande une nouvelle confirmation à Apple et transmet le code obtenu à Apple, par le serveur du Service, pour <strong>révoquer l'accès</strong> de l'Application ; rien n'en est conservé.</p>
 <h3>4.3. Synchronisation</h3>
@@ -181,6 +181,31 @@
 <li><strong>Finalité et base légale</strong> : prévenir l'utilisateur de ce qu'il a choisi — <strong>consentement</strong> (art. 6.1.a), retiré à tout moment en coupant les notifications.</li>
 <li><strong>Conservation</strong> : l'identifiant est supprimé quand l'utilisateur coupe les notifications, quand le service de notification le déclare périmé, ou à la suppression du compte ; il est effacé au plus tard après douze mois sans ouverture de l'Application.</li>
 </ul>
+<h3>4.10. Protection contre la perte de données</h3>
+<p>Pour qu'une panne, une erreur de synchronisation ou un appareil resté sur un état ancien ne détruise pas une collection, le serveur :</p>
+<ul>
+<li><strong>refuse qu'une partie remplie de la collection soit vidée en une seule écriture</strong> (au-delà d'un petit seuil) ;</li>
+<li>conserve un <strong>historique de sécurité</strong> : une copie de l'état précédent de la collection, faite lorsqu'un élément diminue et, sinon, au plus toutes les quinze minutes d'activité. Sont gardées les <strong>30 copies les plus récentes</strong> (tant que le compte existe) et la première de chaque jour pendant <strong>30 jours</strong>.</li>
+</ul>
+<p>Ces copies contiennent les mêmes données que la collection. Elles ne sont lisibles par aucun utilisateur depuis l'Application et ne servent qu'à <strong>restaurer</strong> une collection perdue, par l'éditeur, notamment à la demande de son titulaire. « Supprimer mes données » et la suppression du compte les effacent. Des copies ponctuelles de collections, faites les 1er et 2 décembre 2026 lors d'un incident, suivent les mêmes règles d'accès et d'effacement et sont supprimées au plus tard le 1er janvier 2027.</p>
+<p><strong>Base légale</strong> : l'exécution du contrat (sauvegarde en ligne, article 6.1.b du RGPD) et l'intérêt légitime à assurer l'intégrité des données (article 6.1.f).</p>
+<h3>4.11. Courriels du compte et appareils connus</h3>
+<div class="tableau"><table><thead><tr><th>Courriel</th><th>Quand</th></tr></thead><tbody>
+<tr><td>Confirmation de l'inscription (code) et réinitialisation du mot de passe</td><td>À la demande de l'utilisateur</td></tr>
+<tr><td>Bienvenue</td><td>À la création du compte</td></tr>
+<tr><td>Connexion depuis un nouvel appareil</td><td>À la première connexion depuis un appareil inconnu, hors création du compte</td></tr>
+<tr><td>Mot de passe modifié</td><td>Après chaque changement</td></tr>
+<tr><td>Lien de confirmation de la suppression du compte</td><td>À la demande</td></tr>
+<tr><td>Alerte de prix</td><td>Une carte de la liste de souhaits passe sous le prix cible fixé par l'utilisateur (vérification quotidienne)</td></tr>
+<tr><td>Demande d'ami, demande acceptée, nouveau message</td><td>Seulement si aucun appareil du compte ne peut recevoir la notification ; le courriel donne le pseudonyme de l'expéditeur, jamais le contenu du message</td></tr>
+<tr><td>Abonnement offert, retiré ou proche de son terme</td><td>Lorsque l'éditeur accorde un abonnement offert</td></tr>
+</tbody></table></div>
+<p>Pour reconnaître un nouvel appareil, l'Application tire un <strong>identifiant aléatoire</strong>, propre à l'installation, enregistré avec le compte, le type d'appareil et la date de dernière connexion. Pour ne pas répéter une alerte de prix, le serveur retient la carte et le prix cible concernés. Ces données sont conservées jusqu'à la suppression du compte (la mémoire des alertes est aussi effacée par « Supprimer mes données »).</p>
+<p>L'alerte de prix s'arrête en retirant le prix cible ; les courriels d'amis et de messages, en activant les notifications de l'appareil ou sur demande à l'adresse de l'article 1.</p>
+<p><strong>Base légale</strong> : l'exécution du contrat (article 6.1.b) ; pour les alertes de sécurité, l'intérêt légitime à protéger le compte (article 6.1.f).</p>
+<h3>4.12. Administration du service</h3>
+<p>Pour répondre aux demandes, traiter les signalements et prévenir les abus, l'éditeur peut consulter, depuis un accès réservé et protégé par une <strong>double authentification</strong> : l'adresse électronique, le pseudonyme, les dates de création, de dernière connexion et de synchronisation, le moyen de connexion, le nombre de cartes et le statut du compte, ainsi que les signalements. Chaque consultation et chaque action sont <strong>inscrites dans un journal</strong> qui ne peut être ni modifié ni effacé depuis l'Application. Le rôle d'un compte et, le cas échéant, un abonnement offert (formule, statut, dates) sont enregistrés avec lui.</p>
+<p><strong>Base légale</strong> : l'intérêt légitime à exploiter et sécuriser le service (article 6.1.f).</p>
 <hr />
 <h2>Article 5 — Publicité</h2>
 <p>La version de l'Application distribuée par l'App Store affiche des publicités fournies par <strong>Google Ireland Limited</strong> et Google LLC (service <strong>AdMob</strong>), sauf pour les abonnés Unydex+ : une annonce plein écran à l'ouverture de l'Application (au lancement, et au retour dans l'Application après une absence), jamais pendant la première utilisation. La version web n'en affiche aucune.</p>
@@ -241,8 +266,9 @@
 <p>Les données des comptes sont destinées au seul responsable du traitement et, dans la limite de leurs prestations, aux sous-traitants suivants, qui interviennent sur ses instructions dans les conditions de l'article 28 du RGPD :</p>
 <ul>
 <li><strong>Supabase, Inc.</strong> — base de données, authentification et synchronisation en temps réel. Données hébergées dans l'Union européenne, <strong>région Irlande</strong> (infrastructure Amazon Web Services, eu-west-1).</li>
-<li><strong>GitHub, Inc.</strong> — hébergement du site et de ses fichiers.</li>
-<li><strong>Sendinblue SAS (Brevo)</strong>, Paris, France — envoi des courriels liés au compte (confirmation de l'inscription, réinitialisation du mot de passe). Il reçoit l'adresse électronique et le contenu du message.</li>
+<li><strong>GitHub, Inc.</strong> — hébergement du site et de ses fichiers (dont la version de développement).</li>
+<li><strong>Cloudflare, Inc.</strong> — hébergement du site <code>unydex.app</code> (Cloudflare Pages) et diffusion de fichiers de l'Application (images de cartes, modèles de reconnaissance, prix du jour ; Cloudflare R2). Il reçoit l'adresse IP et les fichiers demandés.</li>
+<li><strong>Resend</strong> (Plus Five Five, Inc.), États-Unis — envoi de tous les courriels : confirmation d'inscription, réinitialisation du mot de passe, bienvenue, sécurité, alertes, amis, suppression de compte et signalements. Il reçoit l'adresse électronique et le contenu du message.</li>
 <li><strong>Cloudflare, Inc.</strong> — vérification anti-robot (« Turnstile ») lors de l'inscription, de la connexion par adresse électronique et de la réinitialisation du mot de passe, lorsqu'elle est activée. Elle reçoit des signaux techniques du navigateur, sans cookie publicitaire.</li>
 <li><strong>Cloudflare, Inc.</strong> — assistant intégré (service « Workers AI »), dans les versions où il est proposé : il reçoit la question, les derniers messages et les résultats des recherches faites par l'Application, sans l'identité de l'utilisateur (article 6 bis).</li>
 <li><strong>Apple Inc. / Apple Distribution International Ltd.</strong> — distribution de l'Application, service de connexion et, le cas échéant, paiement de l'abonnement.</li>
@@ -251,11 +277,16 @@
 <p>Les données peuvent être communiquées à toute autorité habilitée dans les conditions prévues par la loi. <strong>Aucune donnée n'est cédée, louée ou échangée à des fins commerciales.</strong></p>
 <hr />
 <h2>Article 10 — Transferts hors de l'Union européenne</h2>
-<p>Les données des comptes sont hébergées dans l'Union européenne. Certains prestataires sont établis aux États-Unis (Supabase, GitHub, Cloudflare, Google, Apple) et peuvent y accéder ou y traiter des données. Ces transferts sont encadrés, selon le prestataire, par la décision d'adéquation de la Commission européenne du 10 juillet 2023 relative au cadre de protection des données UE–États-Unis, pour les entreprises certifiées, ou par les <strong>clauses contractuelles types</strong> de la Commission (article 46.2.c du RGPD) incorporées à leurs conditions de traitement des données. Une copie des garanties applicables peut être obtenue sur demande.</p>
+<p>Les données des comptes sont hébergées dans l'Union européenne. Certains prestataires sont établis aux États-Unis (Supabase, GitHub, Cloudflare, Resend, Google, Apple) et peuvent y accéder ou y traiter des données. Ces transferts sont encadrés, selon le prestataire, par la décision d'adéquation de la Commission européenne du 10 juillet 2023 relative au cadre de protection des données UE–États-Unis, pour les entreprises certifiées, ou par les <strong>clauses contractuelles types</strong> de la Commission (article 46.2.c du RGPD) incorporées à leurs conditions de traitement des données. Une copie des garanties applicables peut être obtenue sur demande.</p>
 <hr />
 <h2>Article 11 — Durées de conservation</h2>
 <div class="tableau"><table><thead><tr><th>Donnée</th><th>Durée</th></tr></thead><tbody>
 <tr><td>Compte, profil et collection enregistrés sur les serveurs</td><td>Jusqu'à la suppression du compte par l'utilisateur ; effacement immédiat et en cascade.</td></tr>
+<tr><td>Historique de sécurité des collections</td><td>30 copies les plus récentes tant que le compte existe ; une par jour pendant 30 jours</td></tr>
+<tr><td>Copies faites lors de l'incident des 1er et 2 décembre 2026</td><td>Au plus tard jusqu'au 1er janvier 2027 ; effacées plus tôt avec les données ou le compte</td></tr>
+<tr><td>Appareils connus, alertes de prix déjà envoyées, rôle et abonnement offert</td><td>Jusqu'à la suppression du compte</td></tr>
+<tr><td>Journal d'administration</td><td>Durée d'exploitation du service, comme preuve des accès</td></tr>
+<tr><td>Journaux d'envoi des prestataires de courriel</td><td>Durée fixée par chacun, de l'ordre d'un mois</td></tr>
 <tr><td>Données enregistrées sur le terminal</td><td>Jusqu'à la désinstallation de l'Application ou l'effacement de ses données</td></tr>
 <tr><td>Messages entre amis</td><td>Jusqu'au retrait de l'amitié ou au blocage par l'un des deux, ou à la suppression de l'un des deux comptes</td></tr>
 <tr><td>Signalements</td><td>Un an au plus après leur traitement</td></tr>
@@ -278,7 +309,7 @@
 <div class="tableau"><table><thead><tr><th>Droit</th><th>Modalité</th></tr></thead><tbody>
 <tr><td>Accès et portabilité</td><td>Profil → Sauvegarde et données → « Exporter » : un fichier complet et structuré, remis immédiatement</td></tr>
 <tr><td>Rectification</td><td>Profil → Compte : pseudonyme et image de profil se modifient directement</td></tr>
-<tr><td>Effacement des données</td><td>Profil → Confidentialité → « Supprimer mes données » : effacement de la collection (Pokémon, cartes, produits scellés, classeurs, équipes, succès, journal) sur le terminal et, pour un compte connecté, sur les serveurs et sur tous les terminaux synchronisés, ainsi que de la sauvegarde Cartodex et de ses favoris. Le compte, le profil, les amis et les messages sont conservés</td></tr>
+<tr><td>Effacement des données</td><td>Profil → Confidentialité → « Supprimer mes données » : effacement de la collection (Pokémon, cartes, produits scellés, classeurs, équipes, succès, journal) sur le terminal et, pour un compte connecté, sur les serveurs et sur tous les terminaux synchronisés, ainsi que de la sauvegarde Cartodex, de ses favoris, de l'historique de sécurité, des copies d'incident et de la mémoire des alertes de prix. Le compte, le profil, les amis et les messages sont conservés</td></tr>
 <tr><td>Effacement du compte</td><td>Profil → Compte (ou Profil → Confidentialité) → « Supprimer mon compte » : effacement immédiat et définitif du compte, du profil, de la collection, des amitiés et des messages enregistrés sur les serveurs, pour Unydex et Cartodex</td></tr>
 <tr><td>Retrait du consentement publicitaire</td><td>Profil → Confidentialité → « Gérer mes choix publicitaires » ; réglages d'iOS pour le suivi</td></tr>
 <tr><td>Opposition aux rapports d'erreur et statistiques</td><td>Profil → Confidentialité → « Rapports d'erreur et statistiques » → « Coupés »</td></tr>
