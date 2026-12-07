@@ -5,12 +5,13 @@ l'application **déjà compilée**, prête à être servie, et il sert à deux c
 
 ## 1. Utiliser l'appli dans un navigateur
 
-GitHub Pages publie ce dépôt à l'adresse :
+L'appli est désormais à l'adresse :
 
-### → <https://gls13600.github.io/unydex/>
+### → <https://unydex.app/>
 
-C'est l'appli complète, utilisable sans rien installer : Living Dex et boîtes PC, Pokédex,
-équipes, collection de cartes, classeurs, scan.
+(`https://gls13600.github.io/unydex/`, que publie ce dépôt, y renvoie.) C'est l'appli complète,
+utilisable sans rien installer : Living Dex et boîtes PC, Pokédex, équipes, collection de
+cartes, classeurs, scan.
 
 - **Sur iPhone** : ouvrir le lien dans Safari, puis *Partager → Sur l'écran d'accueil*.
   Elle s'ouvre alors en plein écran comme une vraie application, et ne vous demande ni
